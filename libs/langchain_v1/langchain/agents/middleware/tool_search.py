@@ -688,7 +688,8 @@ class ToolSearchMiddleware(AgentMiddleware[ToolSearchState[ResponseT], ContextT,
                 if call["name"] != DISPATCH_TOOL_NAME or not call_id:
                     return call
                 name = call["args"].get("name")
-                arguments = _as_object(call["args"].get("arguments") or {})
+                raw_arguments = call["args"].get("arguments")
+                arguments = _as_object({} if raw_arguments is None else raw_arguments)
                 if problem := self._dispatch_problem(name, arguments, catalog):
                     errors[call_id] = problem
                     return call
